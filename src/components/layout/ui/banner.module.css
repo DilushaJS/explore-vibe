@@ -1,0 +1,145 @@
+@import url('https://fonts.cdnfonts.com/css/ica-rubrik-black');
+@import url('https://fonts.cdnfonts.com/css/poppins');
+
+
+.banner {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--primary-bg, #f8f9fa);
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  padding-top: 100px;
+}
+
+
+.bannerSlider {
+  position: absolute;
+  width: 200px;
+  height: 250px;
+  top: 10%;
+  left: calc(50% - 100px);
+  transform-style: preserve-3d;
+  transform: perspective(1000px);
+  animation: autoRun 20s linear infinite;
+  z-index: 2;
+}
+
+@keyframes autoRun {
+  from {
+    transform: perspective(1000px) rotateX(-16deg) rotateY(0deg);
+  }
+  to {
+    transform: perspective(1000px) rotateX(-16deg) rotateY(360deg);
+  }
+}
+
+.bannerItem {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+    translateZ(550px);
+}
+
+.bannerItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bannerContent {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1400px, 100vw);
+  height: max-content;
+  padding-bottom: 100px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1;
+}
+
+.bannerContent h1 {
+  font-family: 'ICA Rubrik';
+  font-size: 8em;
+  line-height: 1em;
+  color: #000;
+  position: relative;
+}
+
+.bannerContent h1::after {
+  position: absolute;
+  inset: 0;
+  content: attr(data-content);
+  z-index: 2;
+  -webkit-text-stroke: 2px #e28824;
+  color: transparent;
+}
+
+.bannerAuthor {
+  font-family: Poppins;
+  text-align: right;
+  max-width: 200px;
+}
+
+.bannerContent h2 {
+  font-size: 3em;
+}
+
+.bannerModel {
+  background-image: url('/images/banner/model.png');
+  width: 100%;
+  height: 75vh;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-size: auto 130%;
+  background-repeat: no-repeat;
+  background-position: top center;
+  z-index: 1;
+}
+
+/* Responsive */
+@media screen and (max-width: 1023px) {
+  .bannerSlider {
+    width: 160px;
+    height: 200px;
+    left: calc(50% - 80px);
+  }
+  .bannerItem {
+    transform: rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+      translateZ(300px);
+  }
+  .bannerContent h1 {
+    text-align: center;
+    width: 100%;
+    text-shadow: 0 10px 20px #000;
+    font-size: 7em;
+  }
+  .bannerAuthor {
+    color: #fff;
+    padding: 0 30px;
+    text-align: center;
+    max-width: unset;
+    text-shadow: 0 10px 20px #000;
+    z-index: 2;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .bannerSlider {
+    width: 100px;
+    height: 150px;
+    left: calc(50% - 50px);
+  }
+  .bannerItem {
+    transform: rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+      translateZ(180px);
+  }
+  .bannerContent h1 {
+    font-size: 5em;
+  }
+}

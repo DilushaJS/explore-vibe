@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+:root {
+    --primary-bg: #EEF7FF;
+    --primary-color: #154D71;
+    --secondary-color: #CDE8E5;
+    --secondary-color2: #F7F7F7;
+    --optional-color: #7AB2B2;
+    --button-color: #e28824;
+    --optional-color2: #feb400;
+    --font-roboto: "Roboto", sans-serif;
+    --font-work-sans: "Work Sans", sans-serif;
+}
